@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YJ Dhamal — Digital Studio &amp; Creative Brand (JGL7492)</title>
-  <meta name="description" content="YJ Dhamal (JGL7492) — A modern digital studio crafting high-impact web experiences, visual identities, and creative media." />
-  <meta name="keywords" content="YJ Dhamal, YJ Dhamal Official, JGL7492, Janghel.App, Digital Studio" />
+  <title>YJ Dhumal — Official Music &amp; Festival Studio (JGL7492)</title>
+  <meta name="description" content="YJ Dhumal (JGL7492) — Official website for YJ Dhumal Raipur featuring live Dhumal performances, festival vlogs, and trending music." />
+  <meta name="keywords" content="YJ Dhumal, YJ Dhumal Raipur, JGL7492, Janghel.App, Dhumal Music" />
   <link rel="canonical" href="https://yogeshjanghel94-del.github.io/janghel-app/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,15 +13,15 @@
   <style>
     :root {
       --bg: #07080d;
-      --surface: #0f111a;
-      --surface-2: #161926;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-hover: rgba(245, 158, 11, 0.45);
+      --surface: rgba(15, 17, 26, 0.84);
+      --surface-2: rgba(22, 25, 38, 0.9);
+      --border: rgba(255, 255, 255, 0.11);
+      --border-hover: rgba(245, 158, 11, 0.5);
       --accent: #f59e0b;
-      --accent-soft: rgba(245, 158, 11, 0.14);
+      --accent-soft: rgba(245, 158, 11, 0.15);
       --indigo: #6366f1;
       --text: #f8fafc;
-      --muted: #94a3b8;
+      --muted: #cbd5e1;
     }
 
     * {
@@ -35,17 +35,34 @@
     body {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(99, 102, 241, 0.16), transparent),
-        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 100% 100%, 48px 48px, 48px 48px;
       color: var(--text);
       line-height: 1.6;
       overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Full-page background image layer */
+    .bg-image-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: url('bg-videos.png') center center / cover no-repeat;
+      opacity: 0.24;
+      filter: blur(1.5px) saturate(1.15);
+      pointer-events: none;
+    }
+
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: radial-gradient(circle at top center, rgba(7, 8, 13, 0.55) 0%, rgba(7, 8, 13, 0.88) 75%);
+      pointer-events: none;
     }
 
     .container {
+      position: relative;
+      z-index: 2;
       max-width: 1120px;
       margin: 0 auto;
       padding: 0 24px;
@@ -85,12 +102,10 @@
       border-radius: 50%;
       border: 1.5px solid var(--accent);
       object-fit: cover;
-      box-shadow: 0 0 14px rgba(245, 158, 11, 0.3);
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
     }
 
-    .brand span {
-      color: var(--accent);
-    }
+    .brand span { color: var(--accent); }
 
     .nav-links {
       display: flex;
@@ -106,9 +121,7 @@
       transition: color 0.2s;
     }
 
-    .nav-links a:hover {
-      color: var(--text);
-    }
+    .nav-links a:hover { color: var(--text); }
 
     .btn {
       display: inline-flex;
@@ -146,24 +159,24 @@
     }
 
     .btn-outline:hover {
-      border-color: rgba(255, 255, 255, 0.28);
+      border-color: rgba(255, 255, 255, 0.3);
       background: var(--surface-2);
     }
 
     /* Hero */
     .hero {
-      padding: 88px 0 72px;
+      padding: 84px 0 64px;
       text-align: center;
     }
 
     .hero-emblem {
-      width: 116px;
-      height: 116px;
+      width: 118px;
+      height: 118px;
       border-radius: 50%;
       padding: 4px;
       margin: 0 auto 24px;
       background: linear-gradient(135deg, var(--accent), var(--indigo));
-      box-shadow: 0 12px 40px rgba(245, 158, 11, 0.22);
+      box-shadow: 0 12px 40px rgba(245, 158, 11, 0.25);
     }
 
     .hero-emblem img {
@@ -181,7 +194,7 @@
       padding: 6px 14px;
       border-radius: 999px;
       background: var(--accent-soft);
-      border: 1px solid rgba(245, 158, 11, 0.32);
+      border: 1px solid rgba(245, 158, 11, 0.35);
       color: #fcd34d;
       font-size: 0.82rem;
       font-weight: 700;
@@ -205,7 +218,7 @@
     }
 
     .hero p {
-      max-width: 620px;
+      max-width: 640px;
       margin: 0 auto 32px;
       font-size: 1.12rem;
       color: var(--muted);
@@ -218,42 +231,43 @@
       gap: 14px;
     }
 
-    /* Metrics Strip */
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 16px;
-      margin-bottom: 84px;
-    }
-
-    .metric-card {
+    /* Showcase Banner */
+    .showcase-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      text-align: center;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 72px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
 
-    .metric-val {
-      font-size: 1.85rem;
-      font-weight: 800;
-      color: var(--text);
+    .showcase-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 0 4px;
     }
 
-    .metric-label {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-top: 4px;
+    .showcase-header h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .showcase-img {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+      border: 1px solid var(--border);
     }
 
     /* Sections */
-    section {
-      padding: 64px 0;
-    }
+    section { padding: 54px 0; }
 
     .section-head {
       max-width: 600px;
-      margin-bottom: 40px;
+      margin-bottom: 36px;
     }
 
     .section-kicker {
@@ -288,6 +302,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 28px;
+      backdrop-filter: blur(12px);
       transition: border-color 0.2s, transform 0.2s;
     }
 
@@ -332,6 +347,7 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 32px;
+      backdrop-filter: blur(12px);
     }
 
     .panel h3 {
@@ -358,7 +374,7 @@
       align-items: center;
       gap: 10px;
       font-size: 0.94rem;
-      color: #cbd5e1;
+      color: #e2e8f0;
     }
 
     .check-list li::before {
@@ -376,7 +392,7 @@
       width: 100%;
       padding: 12px 14px;
       border-radius: 10px;
-      background: var(--bg);
+      background: rgba(7, 8, 13, 0.85);
       border: 1px solid var(--border);
       color: var(--text);
       font-family: inherit;
@@ -385,9 +401,7 @@
       transition: border-color 0.2s;
     }
 
-    input:focus, textarea:focus {
-      border-color: var(--accent);
-    }
+    input:focus, textarea:focus { border-color: var(--accent); }
 
     .form-status {
       font-size: 0.9rem;
@@ -395,9 +409,11 @@
       display: none;
     }
 
-    /* Footer */
     footer {
+      position: relative;
+      z-index: 2;
       border-top: 1px solid var(--border);
+      background: rgba(7, 8, 13, 0.88);
       padding: 32px 0;
       margin-top: 40px;
       color: var(--muted);
@@ -414,23 +430,26 @@
 
     @media (max-width: 680px) {
       .nav-links a:not(.btn) { display: none; }
-      .hero { padding: 64px 0 48px; }
+      .hero { padding: 60px 0 44px; }
     }
   </style>
 </head>
 <body>
 
+  <div class="bg-image-layer"></div>
+  <div class="bg-overlay"></div>
+
   <header>
     <div class="container nav">
       <a href="#" class="brand">
-        <img id="navAvatar" class="brand-avatar" alt="YJ Dhamal Logo" />
-        <div>YJ <span>Dhamal</span></div>
+        <img id="navAvatar" class="brand-avatar" alt="YJ Dhumal Logo" />
+        <div>YJ <span>Dhumal</span></div>
       </a>
       <nav class="nav-links">
-        <a href="#services">Services</a>
+        <a href="#showcase">Videos</a>
+        <a href="#services">Highlights</a>
         <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-        <a href="#contact" class="btn btn-primary" style="padding: 9px 18px; font-size: 0.88rem;">Get in Touch</a>
+        <a href="#contact" class="btn btn-primary" style="padding: 9px 18px; font-size: 0.88rem;">Contact</a>
       </nav>
     </div>
   </header>
@@ -438,57 +457,46 @@
   <main class="container">
     <section class="hero">
       <div class="hero-emblem">
-        <img id="heroAvatar" alt="YJ Dhamal Circular Emblem" />
+        <img id="heroAvatar" alt="YJ Dhumal Circular Emblem" />
       </div>
-      <div class="eyebrow">Official Digital Studio • Code: JGL7492</div>
-      <h1>Elevate Your Vision with <span>YJ Dhamal</span></h1>
-      <p>We craft modern digital experiences, clean web interfaces, and memorable brand identities designed for speed, clarity, and impact.</p>
+      <div class="eyebrow">Official Digital Hub • Code: JGL7492</div>
+      <h1>Feel the Rhythm of <span>YJ Dhumal</span></h1>
+      <p>Celebrating vibrant Dhumal performances, Raipur festival vlogs, trending Tasha beats, and high-energy cultural events.</p>
       <div class="hero-actions">
-        <a href="#services" class="btn btn-primary">Explore Services</a>
-        <a href="#contact" class="btn btn-outline">Start a Project</a>
+        <a href="#showcase" class="btn btn-primary">Explore Channel Showcase</a>
+        <a href="#contact" class="btn btn-outline">Book / Connect</a>
       </div>
     </section>
 
-    <div class="metrics">
-      <div class="metric-card">
-        <div class="metric-val">100%</div>
-        <div class="metric-label">Responsive &amp; Fast</div>
+    <div id="showcase" class="showcase-card">
+      <div class="showcase-header">
+        <h2>🎬 YJ Dhumal — Featured Video Collection</h2>
+        <span style="font-size: 0.85rem; color: #fcd34d; font-weight: 600;">Raipur • Live &amp; Trending</span>
       </div>
-      <div class="metric-card">
-        <div class="metric-val">YJ</div>
-        <div class="metric-label">Dhamal Signature Craft</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-val">24/7</div>
-        <div class="metric-label">Always Online</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-val">JGL7492</div>
-        <div class="metric-label">Verified Search ID</div>
-      </div>
+      <img src="bg-videos.png" alt="YJ Dhumal Video Collection" class="showcase-img" />
     </div>
 
     <section id="services">
       <div class="section-head">
-        <div class="section-kicker">What We Do</div>
-        <h2>Professional Digital Solutions</h2>
-        <p>Focused on clean architecture, modern aesthetics, and seamless user experiences across every device.</p>
+        <div class="section-kicker">What We Bring</div>
+        <h2>Music, Energy &amp; Culture</h2>
+        <p>Delivering unforgettable festival energy and top-quality performance coverage.</p>
       </div>
       <div class="grid-3">
         <article class="card">
-          <div class="card-icon">⚡</div>
-          <h3>Web Design &amp; Development</h3>
-          <p>Lightweight, responsive, and high-converting websites built with modern web standards and crisp typography.</p>
+          <div class="card-icon">🥁</div>
+          <h3>Live Dhumal &amp; Tasha</h3>
+          <p>High-energy street performances, trending beats, and electrifying live crowd moments.</p>
         </article>
         <article class="card">
-          <div class="card-icon">🎨</div>
-          <h3>Brand Identity</h3>
-          <p>Cohesive visual systems, circular app emblems, and memorable digital branding tailored for <strong>YJ Dhamal</strong>.</p>
+          <div class="card-icon">🎥</div>
+          <h3>Festival &amp; Visarjan Vlogs</h3>
+          <p>Capturing grand celebrations, Mata Visarjan processions, and cultural highlights across Raipur.</p>
         </article>
         <article class="card">
-          <div class="card-icon">🚀</div>
-          <h3>Performance &amp; SEO</h3>
-          <p>Structured metadata, fast load times, and clean semantic markup engineered for search visibility.</p>
+          <div class="card-icon">🔥</div>
+          <h3>Trending Collaborations</h3>
+          <p>Featuring top Dhumal groups, master performers, and viral music edits loved by thousands.</p>
         </article>
       </div>
     </section>
@@ -496,27 +504,27 @@
     <section id="about">
       <div class="split">
         <div class="panel">
-          <div class="section-kicker">About Us</div>
-          <h3>Built by YJ Dhamal</h3>
-          <p><strong>YJ Dhamal</strong> is a creative digital initiative dedicated to building clean, reliable, and impactful online experiences.</p>
-          <p>Every detail — from layout spacing to color contrast — is crafted with precision so visitors get an effortless experience.</p>
+          <div class="section-kicker">About</div>
+          <h3>Welcome to YJ Dhumal</h3>
+          <p><strong>YJ Dhumal</strong> brings together the spirit of traditional Dhumal music, modern video production, and festive celebrations.</p>
+          <p>From vibrant roadshows to viral performance clips, every video is crafted to share pure celebration and rhythm.</p>
           <ul class="check-list">
-            <li>Clean, distraction-free modern UI</li>
-            <li>Mobile-first responsive layout</li>
-            <li>SEO-ready structure with Search ID JGL7492</li>
+            <li>High-quality festival &amp; stage coverage</li>
+            <li>Trending Dhumal &amp; Tasha tracks</li>
+            <li>Official Search ID: JGL7492</li>
           </ul>
         </div>
 
         <div class="panel" id="contact">
           <div class="section-kicker">Connect</div>
           <h3>Send a Message</h3>
-          <p>Have an idea or inquiry for <strong>YJ Dhamal</strong>? Drop a quick note below.</p>
+          <p>Want to connect or collaborate with <strong>YJ Dhumal</strong>? Send a message below.</p>
           <form onsubmit="handleContact(event)">
             <input type="text" placeholder="Your Name" required />
             <input type="email" placeholder="Your Email" required />
-            <textarea rows="3" placeholder="Tell us about your project..." required></textarea>
+            <textarea rows="3" placeholder="Message or Event Details..." required></textarea>
             <button type="submit" class="btn btn-primary">Send Message</button>
-            <div class="form-status" id="formStatus">✓ Thanks! Your message for YJ Dhamal has been recorded.</div>
+            <div class="form-status" id="formStatus">✓ Thanks! Your message for YJ Dhumal has been received.</div>
           </form>
         </div>
       </div>
@@ -525,7 +533,7 @@
 
   <footer>
     <div class="container footer-inner">
-      <div>© 2026 <strong>YJ Dhamal</strong>. All rights reserved.</div>
+      <div>© 2026 <strong>YJ Dhumal</strong>. All rights reserved.</div>
       <div>Janghel.App • Search ID: <strong>JGL7492</strong></div>
     </div>
   </footer>
@@ -547,7 +555,7 @@
           <rect width="320" height="320" rx="160" fill="url(#bgGrad)"/>
           <circle cx="160" cy="160" r="134" fill="none" stroke="url(#ringGrad)" stroke-width="4" opacity="0.85"/>
           <text x="160" y="168" text-anchor="middle" fill="#f8fafc" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="92" letter-spacing="-3">YJ</text>
-          <text x="160" y="218" text-anchor="middle" fill="#f59e0b" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="700" font-size="22" letter-spacing="5">DHAMAL</text>
+          <text x="160" y="218" text-anchor="middle" fill="#f59e0b" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="700" font-size="22" letter-spacing="5">DHUMAL</text>
         </svg>`;
       return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
     }
