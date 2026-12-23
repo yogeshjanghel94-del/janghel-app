@@ -3,22 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YJ Dhumal — Official Music &amp; Festival Studio (JGL7492)</title>
-  <meta name="description" content="YJ Dhumal (JGL7492) — Official website for YJ Dhumal Raipur featuring live Dhumal performances, festival vlogs, and trending music." />
-  <meta name="keywords" content="YJ Dhumal, YJ Dhumal Raipur, JGL7492, Janghel.App, Dhumal Music" />
+  <title>YJ Dhumal (@yjdhumal01) — Official Music &amp; Festival Studio (JGL7492)</title>
+  <meta name="description" content="YJ Dhumal (@yjdhumal01) — Official website for YJ Dhumal Raipur featuring live Dhumal performances, festival vlogs, and YouTube channel." />
+  <meta name="keywords" content="YJ Dhumal, yjdhumal01, YJ Dhumal Raipur, JGL7492, Janghel.App, Dhumal Music" />
   <link rel="canonical" href="https://yogeshjanghel94-del.github.io/janghel-app/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #07080d;
-      --surface: rgba(15, 17, 26, 0.84);
-      --surface-2: rgba(22, 25, 38, 0.9);
+      --bg: #05060a;
+      --surface: rgba(13, 15, 23, 0.88);
+      --surface-2: rgba(20, 23, 36, 0.94);
       --border: rgba(255, 255, 255, 0.11);
       --border-hover: rgba(245, 158, 11, 0.5);
       --accent: #f59e0b;
       --accent-soft: rgba(245, 158, 11, 0.15);
+      --yt-red: #ff0033;
+      --yt-dark: #cc0029;
       --indigo: #6366f1;
       --text: #f8fafc;
       --muted: #cbd5e1;
@@ -41,14 +43,14 @@
       position: relative;
     }
 
-    /* Full-page background image layer */
+    /* Darker full-page background image layer */
     .bg-image-layer {
       position: fixed;
       inset: 0;
       z-index: 0;
       background: url('bg-videos.png') center center / cover no-repeat;
-      opacity: 0.24;
-      filter: blur(1.5px) saturate(1.15);
+      opacity: 0.13;
+      filter: blur(2px) brightness(0.6) saturate(1.05);
       pointer-events: none;
     }
 
@@ -56,7 +58,7 @@
       position: fixed;
       inset: 0;
       z-index: 1;
-      background: radial-gradient(circle at top center, rgba(7, 8, 13, 0.55) 0%, rgba(7, 8, 13, 0.88) 75%);
+      background: radial-gradient(circle at top center, rgba(5, 6, 10, 0.72) 0%, rgba(5, 6, 10, 0.95) 75%);
       pointer-events: none;
     }
 
@@ -74,7 +76,7 @@
       top: 0;
       z-index: 50;
       backdrop-filter: blur(16px);
-      background: rgba(7, 8, 13, 0.82);
+      background: rgba(5, 6, 10, 0.88);
       border-bottom: 1px solid var(--border);
     }
 
@@ -110,7 +112,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 24px;
     }
 
     .nav-links a {
@@ -127,11 +129,11 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 10px;
       padding: 12px 24px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-family: inherit;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.95rem;
       text-decoration: none;
       border: none;
@@ -163,9 +165,55 @@
       background: var(--surface-2);
     }
 
+    /* HUGE YouTube CTA Button */
+    .yt-mega-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+      max-width: 660px;
+      padding: 22px 32px;
+      margin: 8px auto 24px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #ff0033, #c40027);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: clamp(1.25rem, 3.2vw, 1.75rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      border: 2px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 16px 45px rgba(255, 0, 51, 0.38);
+      transition: transform 0.18s, box-shadow 0.2s;
+    }
+
+    .yt-mega-btn:hover {
+      transform: translateY(-3px) scale(1.015);
+      box-shadow: 0 22px 55px rgba(255, 0, 51, 0.55);
+    }
+
+    .yt-mega-sub {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #ffe4e6;
+      margin-top: 2px;
+    }
+
+    .yt-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
     /* Hero */
     .hero {
-      padding: 84px 0 64px;
+      padding: 72px 0 54px;
       text-align: center;
     }
 
@@ -174,8 +222,8 @@
       height: 118px;
       border-radius: 50%;
       padding: 4px;
-      margin: 0 auto 24px;
-      background: linear-gradient(135deg, var(--accent), var(--indigo));
+      margin: 0 auto 22px;
+      background: linear-gradient(135deg, var(--accent), var(--yt-red));
       box-shadow: 0 12px 40px rgba(245, 158, 11, 0.25);
     }
 
@@ -200,7 +248,7 @@
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     h1 {
@@ -208,19 +256,19 @@
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.1;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     h1 span {
-      background: linear-gradient(90deg, #fbbf24, #f59e0b, #818cf8);
+      background: linear-gradient(90deg, #fbbf24, #f59e0b, #ff4d6d);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .hero p {
       max-width: 640px;
-      margin: 0 auto 32px;
-      font-size: 1.12rem;
+      margin: 0 auto 26px;
+      font-size: 1.1rem;
       color: var(--muted);
     }
 
@@ -239,13 +287,15 @@
       padding: 18px;
       margin-bottom: 72px;
       backdrop-filter: blur(12px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
 
     .showcase-header {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       margin-bottom: 14px;
       padding: 0 4px;
     }
@@ -255,19 +305,32 @@
       font-weight: 700;
     }
 
-    .showcase-img {
-      width: 100%;
-      border-radius: 12px;
+    .showcase-img-wrap {
+      position: relative;
       display: block;
+      border-radius: 12px;
+      overflow: hidden;
       border: 1px solid var(--border);
     }
 
+    .showcase-img {
+      width: 100%;
+      display: block;
+      filter: brightness(0.75);
+      transition: transform 0.3s, filter 0.3s;
+    }
+
+    .showcase-img-wrap:hover .showcase-img {
+      transform: scale(1.015);
+      filter: brightness(0.88);
+    }
+
     /* Sections */
-    section { padding: 54px 0; }
+    section { padding: 50px 0; }
 
     .section-head {
       max-width: 600px;
-      margin-bottom: 36px;
+      margin-bottom: 34px;
     }
 
     .section-kicker {
@@ -334,6 +397,28 @@
       font-size: 0.94rem;
     }
 
+    /* Big Bottom YouTube Banner */
+    .yt-banner-box {
+      background: linear-gradient(135deg, rgba(255, 0, 51, 0.16), rgba(15, 17, 26, 0.92));
+      border: 1.5px solid rgba(255, 0, 51, 0.45);
+      border-radius: 22px;
+      padding: 40px 28px;
+      text-align: center;
+      margin: 24px 0 40px;
+    }
+
+    .yt-banner-box h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .yt-banner-box p {
+      color: var(--muted);
+      max-width: 580px;
+      margin: 0 auto 24px;
+    }
+
     /* About & Contact */
     .split {
       display: grid;
@@ -392,7 +477,7 @@
       width: 100%;
       padding: 12px 14px;
       border-radius: 10px;
-      background: rgba(7, 8, 13, 0.85);
+      background: rgba(5, 6, 10, 0.9);
       border: 1px solid var(--border);
       color: var(--text);
       font-family: inherit;
@@ -413,7 +498,7 @@
       position: relative;
       z-index: 2;
       border-top: 1px solid var(--border);
-      background: rgba(7, 8, 13, 0.88);
+      background: rgba(5, 6, 10, 0.92);
       padding: 32px 0;
       margin-top: 40px;
       color: var(--muted);
@@ -430,7 +515,8 @@
 
     @media (max-width: 680px) {
       .nav-links a:not(.btn) { display: none; }
-      .hero { padding: 60px 0 44px; }
+      .hero { padding: 54px 0 40px; }
+      .yt-mega-btn { padding: 18px 20px; }
     }
   </style>
 </head>
@@ -448,8 +534,8 @@
       <nav class="nav-links">
         <a href="#showcase">Videos</a>
         <a href="#services">Highlights</a>
-        <a href="#about">About</a>
-        <a href="#contact" class="btn btn-primary" style="padding: 9px 18px; font-size: 0.88rem;">Contact</a>
+        <a href="#contact">Contact</a>
+        <a href="https://youtube.com/@yjdhumal01?si=-G91EcyjcERjYbcF" target="_blank" rel="noopener noreferrer" class="btn" style="background: var(--yt-red); color: #fff; padding: 9px 18px; font-size: 0.88rem;">▶ YouTube</a>
       </nav>
     </div>
   </header>
@@ -462,18 +548,39 @@
       <div class="eyebrow">Official Digital Hub • Code: JGL7492</div>
       <h1>Feel the Rhythm of <span>YJ Dhumal</span></h1>
       <p>Celebrating vibrant Dhumal performances, Raipur festival vlogs, trending Tasha beats, and high-energy cultural events.</p>
+
+      <!-- HUGE ONE-TAP YOUTUBE CHANNEL BUTTON -->
+      <a href="https://youtube.com/@yjdhumal01?si=-G91EcyjcERjYbcF" target="_blank" rel="noopener noreferrer" class="yt-mega-btn">
+        <span class="yt-icon-box">▶</span>
+        <span style="text-align: left;">
+          YJ Dhumal — @yjdhumal01
+          <span class="yt-mega-sub">Tap Here to Open Official YouTube Channel →</span>
+        </span>
+      </a>
+
       <div class="hero-actions">
-        <a href="#showcase" class="btn btn-primary">Explore Channel Showcase</a>
+        <a href="#showcase" class="btn btn-primary">Explore Video Collection</a>
         <a href="#contact" class="btn btn-outline">Book / Connect</a>
       </div>
     </section>
 
     <div id="showcase" class="showcase-card">
       <div class="showcase-header">
-        <h2>🎬 YJ Dhumal — Featured Video Collection</h2>
-        <span style="font-size: 0.85rem; color: #fcd34d; font-weight: 600;">Raipur • Live &amp; Trending</span>
+        <h2>🎬 YJ Dhumal (@yjdhumal01) — Featured Video Collection</h2>
+        <a href="https://youtube.com/@yjdhumal01?si=-G91EcyjcERjYbcF" target="_blank" rel="noopener noreferrer" style="font-size: 0.88rem; color: #ff4d6d; font-weight: 700; text-decoration: none;">Watch All on YouTube ↗</a>
       </div>
-      <img src="bg-videos.png" alt="YJ Dhumal Video Collection" class="showcase-img" />
+      <a href="https://youtube.com/@yjdhumal01?si=-G91EcyjcERjYbcF" target="_blank" rel="noopener noreferrer" class="showcase-img-wrap">
+        <img src="bg-videos.png" alt="YJ Dhumal YouTube Channel Videos" class="showcase-img" />
+      </a>
+    </div>
+
+    <div class="yt-banner-box">
+      <h2>📺 @yjdhumal01</h2>
+      <p>One tap takes you directly to our official YouTube channel for all trending Dhumal songs, Mata Visarjan vlogs, and live shows.</p>
+      <a href="https://youtube.com/@yjdhumal01?si=-G91EcyjcERjYbcF" target="_blank" rel="noopener noreferrer" class="yt-mega-btn" style="margin-bottom: 0;">
+        <span class="yt-icon-box">▶</span>
+        <span>OPEN @yjdhumal01 ON YOUTUBE</span>
+      </a>
     </div>
 
     <section id="services">
@@ -506,12 +613,12 @@
         <div class="panel">
           <div class="section-kicker">About</div>
           <h3>Welcome to YJ Dhumal</h3>
-          <p><strong>YJ Dhumal</strong> brings together the spirit of traditional Dhumal music, modern video production, and festive celebrations.</p>
-          <p>From vibrant roadshows to viral performance clips, every video is crafted to share pure celebration and rhythm.</p>
+          <p><strong>YJ Dhumal (@yjdhumal01)</strong> brings together the spirit of traditional Dhumal music, modern video production, and festive celebrations.</p>
+          <p>Every video is crafted to share pure celebration and rhythm with fans everywhere.</p>
           <ul class="check-list">
+            <li>Official YouTube: @yjdhumal01</li>
             <li>High-quality festival &amp; stage coverage</li>
-            <li>Trending Dhumal &amp; Tasha tracks</li>
-            <li>Official Search ID: JGL7492</li>
+            <li>Search ID: JGL7492</li>
           </ul>
         </div>
 
@@ -533,7 +640,7 @@
 
   <footer>
     <div class="container footer-inner">
-      <div>© 2026 <strong>YJ Dhumal</strong>. All rights reserved.</div>
+      <div>© 2026 <strong>YJ Dhumal</strong> • <a href="https://youtube.com/@yjdhumal01?si=-G91EcyjcERjYbcF" target="_blank" rel="noopener noreferrer" style="color: #ff4d6d; text-decoration: none; font-weight: 700;">youtube.com/@yjdhumal01</a></div>
       <div>Janghel.App • Search ID: <strong>JGL7492</strong></div>
     </div>
   </footer>
@@ -545,15 +652,15 @@
           <defs>
             <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#161926"/>
-              <stop offset="100%" stop-color="#07080d"/>
+              <stop offset="100%" stop-color="#05060a"/>
             </linearGradient>
             <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#f59e0b"/>
-              <stop offset="100%" stop-color="#6366f1"/>
+              <stop offset="100%" stop-color="#ff0033"/>
             </linearGradient>
           </defs>
           <rect width="320" height="320" rx="160" fill="url(#bgGrad)"/>
-          <circle cx="160" cy="160" r="134" fill="none" stroke="url(#ringGrad)" stroke-width="4" opacity="0.85"/>
+          <circle cx="160" cy="160" r="134" fill="none" stroke="url(#ringGrad)" stroke-width="4" opacity="0.9"/>
           <text x="160" y="168" text-anchor="middle" fill="#f8fafc" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="92" letter-spacing="-3">YJ</text>
           <text x="160" y="218" text-anchor="middle" fill="#f59e0b" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="700" font-size="22" letter-spacing="5">DHUMAL</text>
         </svg>`;
