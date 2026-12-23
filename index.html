@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Janghel.App — Yogesh Janghel • Sagar Janghel • Satish Janghel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #05050a;
+      --surface: rgba(18, 18, 30, 0.78);
+      --border: rgba(255, 255, 255, 0.12);
+      --gold: #f59e0b;
+      --pink: #ec4899;
+      --cyan: #06b6d4;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    canvas#stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .glow-orb {
+      position: fixed;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      filter: blur(130px);
+      opacity: 0.22;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .orb-1 { top: -120px; left: -100px; background: var(--pink); }
+    .orb-2 { bottom: -140px; right: -100px; background: var(--cyan); }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: rgba(5, 5, 10, 0.8);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-mini-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.5);
+    }
+
+    .brand span {
+      background: linear-gradient(90deg, var(--gold), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.98rem;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+
+    .btn:active { transform: scale(0.96); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--pink));
+      color: #fff;
+      box-shadow: 0 10px 30px rgba(236, 72, 153, 0.35);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 14px 36px rgba(245, 158, 11, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 78vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 50px 0 40px;
+    }
+
+    /* Circular App Image */
+    .app-circle-wrap {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--gold), var(--pink), var(--cyan));
+      box-shadow: 0 0 45px rgba(245, 158, 11, 0.42);
+      margin-bottom: 24px;
+      animation: floatApp 4s ease-in-out infinite;
+    }
+
+    .app-circle-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: #0b0b14;
+    }
+
+    @keyframes floatApp {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+      margin-bottom: 14px;
+    }
+
+    .grad-text {
+      background: linear-gradient(90deg, #fbbf24, #ec4899, #22d3ee, #fbbf24);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: flow 5s linear infinite;
+    }
+
+    @keyframes flow {
+      to { background-position: 220% center; }
+    }
+
+    .hero-names {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fde68a;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      max-width: 640px;
+      font-size: 1.12rem;
+      color: var(--muted);
+      margin-bottom: 30px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+    }
+
+    /* Crew Cards with Circular Avatars */
+    .section-title {
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      max-width: 580px;
+      margin: 0 auto 38px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+      margin-bottom: 70px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 30px 24px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+
+    .avatar-ring {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      margin: 0 auto 18px;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--gold), var(--pink));
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    .avatar-ring.cyan {
+      background: linear-gradient(135deg, var(--cyan), #3b82f6);
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .role-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Interactive Crew Wall */
+    .wall-box {
+      background: var(--surface);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 24px;
+      padding: 32px;
+      margin-bottom: 70px;
+      text-align: center;
+    }
+
+    .badge-pool {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 24px;
+      max-height: 250px;
+      overflow-y: auto;
+    }
+
+    .j-badge {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+      animation: pop 0.25s ease-out;
+    }
+
+    .j-badge.sagar {
+      border-color: rgba(6, 182, 212, 0.55);
+      color: #a5f3fc;
+    }
+
+    .j-badge.yogesh {
+      border-color: rgba(236, 72, 153, 0.65);
+      color: #fbcfe8;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.75); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer strong { color: var(--text); }
+
+    @media (max-width: 640px) {
+      .nav-links a:not(.btn) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stars"></canvas>
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <header>
+    <nav class="nav">
+      <a href="#" class="brand">
+        <img id="navLogo" class="brand-mini-circle" alt="Janghel.App Logo" />
+        <div>Janghel<span>.App</span></div>
+      </a>
+      <div class="nav-links">
+        <a href="#leaders">Leaders</a>
+        <a href="#wall">Crew Wall</a>
+        <a href="#wall" class="btn btn-primary" style="padding: 9px 18px; font-size: 0.9rem;">Launch</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="app-circle-wrap">
+        <img id="heroAppImg" class="app-circle-img" alt="Janghel.App Circular Emblem" />
+      </div>
+      <h1><span class="grad-text">Janghel.App</span></h1>
+      <div class="hero-names">👑 Yogesh Janghel • 🌊 Sagar Janghel • 🔥 Satish Janghel</div>
+      <p>The official digital hub powered by <strong>Yogesh Janghel</strong> and <strong>Sagar Janghel</strong> — built with modern style, bold vision, and unstoppable energy.</p>
+      <div class="cta-group">
+        <button class="btn btn-primary" onclick="spawnCrew(9)">⚡ Boost Janghel.App</button>
+        <a href="#leaders" class="btn btn-ghost">Meet the Crew →</a>
+      </div>
+    </section>
+
+    <section id="leaders">
+      <h2 class="section-title">The <span class="grad-text">Janghel.App</span> Crew</h2>
+      <p class="section-sub">Leading the vision with creativity, brotherhood, and excellence.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="avatar-ring">
+            <img id="avatarYogesh" alt="Yogesh Janghel" />
+          </div>
+          <span class="role-badge">👑 Owner & Founder</span>
+          <h3>Yogesh Janghel</h3>
+          <p>The mastermind and proud owner behind <strong>Janghel.App</strong> — leading the vision forward.</p>
+        </article>
+
+        <article class="card">
+          <div class="avatar-ring cyan">
+            <img id="avatarSagar" alt="Sagar Janghel" />
+          </div>
+          <span class="role-badge" style="background: rgba(6,182,212,0.16); color: #67e8f9;">🌊 Co-Leader</span>
+          <h3>Sagar Janghel</h3>
+          <p>Creative force and core pillar of <strong>Janghel.App</strong> — bringing energy and bold ideas to life.</p>
+        </article>
+
+        <article class="card">
+          <div class="avatar-ring">
+            <img id="avatarSatish" alt="Satish Janghel" />
+          </div>
+          <span class="role-badge" style="background: rgba(236,72,153,0.16); color: #f9a8d4;">🔥 Powerhouse</span>
+          <h3>Satish Janghel</h3>
+          <p>Always standing strong with <strong>Yogesh Janghel</strong> and <strong>Sagar Janghel</strong> in every mission.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="wall" class="wall-box">
+      <h2 class="section-title" style="margin-bottom: 8px;"><span class="grad-text">Janghel.App</span> Shoutout Wall</h2>
+      <p style="color: var(--muted);">Click below to add more shoutouts for <strong>Yogesh Janghel</strong>, <strong>Sagar Janghel</strong>, and <strong>Satish Janghel</strong>!</p>
+      <div style="margin-top: 18px;">
+        <button class="btn btn-primary" onclick="spawnCrew(9)">🔥 Add More Names</button>
+      </div>
+      <div class="badge-pool" id="badgePool"></div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 <strong>Janghel.App</strong> • Yogesh Janghel • Sagar Janghel • Satish Janghel
+  </footer>
+
+  <script>
+    // Helper to generate crisp circular App Icon / Avatar SVG Data URLs
+    function makeCircleSvg(label, c1, c2, sub) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+          <defs>
+            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="100%" stop-color="${c2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="300" height="300" rx="150" fill="#0b0b16"/>
+          <circle cx="150" cy="150" r="136" fill="url(#g)" opacity="0.18"/>
+          <circle cx="150" cy="150" r="122" fill="none" stroke="url(#g)" stroke-width="5"/>
+          <text x="150" y="160" text-anchor="middle" fill="#ffffff" font-family="Outfit, Arial, sans-serif" font-weight="900" font-size="88">${label}</text>
+          <text x="150" y="212" text-anchor="middle" fill="#fde68a" font-family="Outfit, Arial, sans-serif" font-weight="700" font-size="22" letter-spacing="2">${sub}</text>
+        </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    const appLogoUrl = makeCircleSvg('J.', '#f59e0b', '#ec4899', 'JANGHEL.APP');
+    document.getElementById('navLogo').src = appLogoUrl;
+    document.getElementById('heroAppImg').src = appLogoUrl;
+    document.getElementById('avatarYogesh').src = makeCircleSvg('YJ', '#f59e0b', '#ec4899', 'OWNER');
+    document.getElementById('avatarSagar').src = makeCircleSvg('SJ', '#06b6d4', '#3b82f6', 'SAGAR');
+    document.getElementById('avatarSatish').src = makeCircleSvg('SJ', '#ec4899', '#f97316', 'SATISH');
+
+    // Animated starfield
+    const canvas = document.getElementById('stars');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      stars = Array.from({ length: 90 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.6 + 0.4,
+        v: Math.random() * 0.35 + 0.1
+      }));
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+      for (const s of stars) {
+        s.y -= s.v;
+        if (s.y < 0) {
+          s.y = canvas.height;
+          s.x = Math.random() * canvas.width;
+        }
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    animate();
+
+    // Crew Shoutout Wall
+    const pool = document.getElementById('badgePool');
+    const crew = [
+      { text: '👑 Yogesh Janghel (Owner)', cls: 'yogesh' },
+      { text: '🌊 Sagar Janghel', cls: 'sagar' },
+      { text: '🔥 Satish Janghel', cls: '' }
+    ];
+
+    function spawnCrew(n) {
+      for (let i = 0; i < n; i++) {
+        const item = crew[i % crew.length];
+        const span = document.createElement('span');
+        span.className = 'j-badge ' + item.cls;
+        span.textContent = item.text;
+        pool.appendChild(span);
+      }
+      pool.scrollTop = pool.scrollHeight;
+    }
+
+    spawnCrew(18);
+  </script>
+</body>
+</html>
