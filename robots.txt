@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yogeshjanghel94-del.github.io/janghel-app/sitemap.xml
