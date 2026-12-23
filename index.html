@@ -3,22 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Janghel.App (JGL7492) — Yogesh Janghel • Sagar Janghel • Satish Janghel</title>
-  <meta name="description" content="JGL7492 | JanghelApp — Official website of Yogesh Janghel, Sagar Janghel, and Satish Janghel." />
-  <meta name="keywords" content="JGL7492, JanghelApp, Janghel.App, Yogesh Janghel, Sagar Janghel, Satish Janghel" />
+  <title>YJ Dhamal — Digital Studio &amp; Creative Brand (JGL7492)</title>
+  <meta name="description" content="YJ Dhamal (JGL7492) — A modern digital studio crafting high-impact web experiences, visual identities, and creative media." />
+  <meta name="keywords" content="YJ Dhamal, YJ Dhamal Official, JGL7492, Janghel.App, Digital Studio" />
   <link rel="canonical" href="https://yogeshjanghel94-del.github.io/janghel-app/" />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #05050a;
-      --surface: rgba(18, 18, 30, 0.78);
-      --border: rgba(255, 255, 255, 0.12);
-      --gold: #f59e0b;
-      --pink: #ec4899;
-      --cyan: #06b6d4;
+      --bg: #07080d;
+      --surface: #0f111a;
+      --surface-2: #161926;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hover: rgba(245, 158, 11, 0.45);
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --indigo: #6366f1;
       --text: #f8fafc;
       --muted: #94a3b8;
     }
@@ -32,525 +33,534 @@
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Outfit', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(99, 102, 241, 0.16), transparent),
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
       color: var(--text);
-      overflow-x: hidden;
       line-height: 1.6;
+      overflow-x: hidden;
     }
 
-    canvas#stars {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
     }
 
-    .glow-orb {
-      position: fixed;
-      width: 520px;
-      height: 520px;
-      border-radius: 50%;
-      filter: blur(130px);
-      opacity: 0.22;
-      z-index: 0;
-      pointer-events: none;
-    }
-    .orb-1 { top: -120px; left: -100px; background: var(--pink); }
-    .orb-2 { bottom: -140px; right: -100px; background: var(--cyan); }
-
-    /* Navbar */
+    /* Header */
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 50;
       backdrop-filter: blur(16px);
-      background: rgba(5, 5, 10, 0.8);
+      background: rgba(7, 8, 13, 0.82);
       border-bottom: 1px solid var(--border);
     }
 
     .nav {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 14px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      height: 72px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      font-size: 1.55rem;
-      font-weight: 900;
-      letter-spacing: -0.5px;
+      gap: 12px;
       text-decoration: none;
       color: var(--text);
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
     }
 
-    .brand-mini-circle {
-      width: 36px;
-      height: 36px;
+    .brand-avatar {
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
+      border: 1.5px solid var(--accent);
       object-fit: cover;
-      border: 2px solid var(--gold);
-      box-shadow: 0 0 12px rgba(245, 158, 11, 0.5);
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.3);
     }
 
     .brand span {
-      background: linear-gradient(90deg, var(--gold), var(--pink));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--accent);
     }
 
     .nav-links {
       display: flex;
-      gap: 22px;
       align-items: center;
+      gap: 28px;
     }
 
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
+      font-size: 0.92rem;
       font-weight: 600;
-      font-size: 0.95rem;
       transition: color 0.2s;
     }
 
-    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover {
+      color: var(--text);
+    }
 
     .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       padding: 12px 24px;
-      border-radius: 999px;
+      border-radius: 10px;
       font-family: inherit;
-      font-weight: 700;
-      font-size: 0.98rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
       border: none;
       cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.15s, box-shadow 0.2s;
+      transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
     }
 
-    .btn:active { transform: scale(0.96); }
+    .btn:active { transform: scale(0.98); }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--gold), var(--pink));
-      color: #fff;
-      box-shadow: 0 10px 30px rgba(236, 72, 153, 0.35);
+      background: var(--accent);
+      color: #090a0f;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.28);
     }
 
     .btn-primary:hover {
-      box-shadow: 0 14px 36px rgba(245, 158, 11, 0.45);
+      background: #fbbf24;
       transform: translateY(-1px);
     }
 
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.06);
+    .btn-outline {
+      background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
     }
 
-    main {
-      position: relative;
-      z-index: 2;
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 24px;
+    .btn-outline:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+      background: var(--surface-2);
     }
 
     /* Hero */
     .hero {
-      min-height: 78vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      padding: 88px 0 72px;
       text-align: center;
-      padding: 50px 0 40px;
     }
 
-    /* Circular App Image */
-    .app-circle-wrap {
-      position: relative;
-      width: 148px;
-      height: 148px;
+    .hero-emblem {
+      width: 116px;
+      height: 116px;
       border-radius: 50%;
-      padding: 5px;
-      background: linear-gradient(135deg, var(--gold), var(--pink), var(--cyan));
-      box-shadow: 0 0 45px rgba(245, 158, 11, 0.42);
-      margin-bottom: 24px;
-      animation: floatApp 4s ease-in-out infinite;
+      padding: 4px;
+      margin: 0 auto 24px;
+      background: linear-gradient(135deg, var(--accent), var(--indigo));
+      box-shadow: 0 12px 40px rgba(245, 158, 11, 0.22);
     }
 
-    .app-circle-img {
+    .hero-emblem img {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      object-fit: cover;
       display: block;
-      background: #0b0b14;
+      object-fit: cover;
     }
 
-    @keyframes floatApp {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      color: #fcd34d;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
     }
 
     h1 {
-      font-size: clamp(2.8rem, 7vw, 5.2rem);
-      font-weight: 900;
-      line-height: 1.08;
-      letter-spacing: -1.5px;
-      margin-bottom: 14px;
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 18px;
     }
 
-    .grad-text {
-      background: linear-gradient(90deg, #fbbf24, #ec4899, #22d3ee, #fbbf24);
-      background-size: 220% auto;
+    h1 span {
+      background: linear-gradient(90deg, #fbbf24, #f59e0b, #818cf8);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: flow 5s linear infinite;
-    }
-
-    @keyframes flow {
-      to { background-position: 220% center; }
-    }
-
-    .hero-names {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #fde68a;
-      margin-bottom: 12px;
     }
 
     .hero p {
-      max-width: 640px;
+      max-width: 620px;
+      margin: 0 auto 32px;
       font-size: 1.12rem;
       color: var(--muted);
-      margin-bottom: 30px;
     }
 
-    .cta-group {
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
       justify-content: center;
+      gap: 14px;
     }
 
-    /* Crew Cards with Circular Avatars */
-    .section-title {
-      font-size: clamp(1.9rem, 4vw, 2.7rem);
-      font-weight: 900;
+    /* Metrics Strip */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 84px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
       text-align: center;
+    }
+
+    .metric-val {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .metric-label {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-head {
+      max-width: 600px;
+      margin-bottom: 40px;
+    }
+
+    .section-kicker {
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
       margin-bottom: 10px;
     }
 
-    .section-sub {
-      text-align: center;
+    .section-head p {
       color: var(--muted);
-      max-width: 580px;
-      margin: 0 auto 38px;
+      font-size: 1rem;
     }
 
-    .cards {
+    .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 22px;
-      margin-bottom: 70px;
+      gap: 20px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 30px 24px;
-      text-align: center;
-      backdrop-filter: blur(12px);
-      transition: transform 0.25s, border-color 0.25s;
+      border-radius: 16px;
+      padding: 28px;
+      transition: border-color 0.2s, transform 0.2s;
     }
 
     .card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(245, 158, 11, 0.55);
+      border-color: var(--border-hover);
+      transform: translateY(-4px);
     }
 
-    .avatar-ring {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      margin: 0 auto 18px;
-      padding: 3px;
-      background: linear-gradient(135deg, var(--gold), var(--pink));
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
-    }
-
-    .avatar-ring.cyan {
-      background: linear-gradient(135deg, var(--cyan), #3b82f6);
-    }
-
-    .avatar-ring img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .role-badge {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.16);
-      color: #fcd34d;
-      margin-bottom: 10px;
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      margin-bottom: 18px;
     }
 
     .card h3 {
-      font-size: 1.5rem;
-      font-weight: 900;
+      font-size: 1.18rem;
+      font-weight: 700;
       margin-bottom: 8px;
     }
 
     .card p {
       color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* About & Contact */
+    .split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+    }
+
+    .panel h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .panel p {
+      color: var(--muted);
+      margin-bottom: 16px;
       font-size: 0.96rem;
     }
 
-    /* Interactive Crew Wall */
-    .wall-box {
-      background: var(--surface);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: 24px;
-      padding: 32px;
-      margin-bottom: 70px;
-      text-align: center;
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
     }
 
-    .badge-pool {
+    .check-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.94rem;
+      color: #cbd5e1;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .form-status {
+      font-size: 0.9rem;
+      color: #34d399;
+      display: none;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      margin-top: 40px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 24px;
-      max-height: 250px;
-      overflow-y: auto;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
     }
 
-    .j-badge {
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: #fde68a;
-      animation: pop 0.25s ease-out;
-    }
-
-    .j-badge.sagar {
-      border-color: rgba(6, 182, 212, 0.55);
-      color: #a5f3fc;
-    }
-
-    .j-badge.yogesh {
-      border-color: rgba(236, 72, 153, 0.65);
-      color: #fbcfe8;
-    }
-
-    @keyframes pop {
-      from { transform: scale(0.75); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-
-    footer {
-      position: relative;
-      z-index: 2;
-      border-top: 1px solid var(--border);
-      padding: 28px 24px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    footer strong { color: var(--text); }
-
-    @media (max-width: 640px) {
+    @media (max-width: 680px) {
       .nav-links a:not(.btn) { display: none; }
+      .hero { padding: 64px 0 48px; }
     }
   </style>
 </head>
 <body>
-  <canvas id="stars"></canvas>
-  <div class="glow-orb orb-1"></div>
-  <div class="glow-orb orb-2"></div>
 
   <header>
-    <nav class="nav">
+    <div class="container nav">
       <a href="#" class="brand">
-        <img id="navLogo" class="brand-mini-circle" alt="Janghel.App Logo" />
-        <div>Janghel<span>.App</span></div>
+        <img id="navAvatar" class="brand-avatar" alt="YJ Dhamal Logo" />
+        <div>YJ <span>Dhamal</span></div>
       </a>
-      <div class="nav-links">
-        <a href="#leaders">Leaders</a>
-        <a href="#wall">Crew Wall</a>
-        <a href="#wall" class="btn btn-primary" style="padding: 9px 18px; font-size: 0.9rem;">Launch</a>
-      </div>
-    </nav>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="btn btn-primary" style="padding: 9px 18px; font-size: 0.88rem;">Get in Touch</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
+  <main class="container">
     <section class="hero">
-      <div class="app-circle-wrap">
-        <img id="heroAppImg" class="app-circle-img" alt="Janghel.App Circular Emblem" />
+      <div class="hero-emblem">
+        <img id="heroAvatar" alt="YJ Dhamal Circular Emblem" />
       </div>
-      <h1><span class="grad-text">Janghel.App</span></h1>
-      <div class="hero-names">👑 Yogesh Janghel • 🌊 Sagar Janghel • 🔥 Satish Janghel</div>
-      <div style="margin-bottom:14px;"><span class="role-badge" style="font-size:0.9rem;padding:6px 14px;">🔍 Search Code: JGL7492</span></div>
-      <p>The official digital hub powered by <strong>Yogesh Janghel</strong> and <strong>Sagar Janghel</strong> — built with modern style, bold vision, and unstoppable energy.</p>
-      <div class="cta-group">
-        <button class="btn btn-primary" onclick="spawnCrew(9)">⚡ Boost Janghel.App</button>
-        <a href="#leaders" class="btn btn-ghost">Meet the Crew →</a>
-      </div>
-    </section>
-
-    <section id="leaders">
-      <h2 class="section-title">The <span class="grad-text">Janghel.App</span> Crew</h2>
-      <p class="section-sub">Leading the vision with creativity, brotherhood, and excellence.</p>
-      <div class="cards">
-        <article class="card">
-          <div class="avatar-ring">
-            <img id="avatarYogesh" alt="Yogesh Janghel" />
-          </div>
-          <span class="role-badge">👑 Owner & Founder</span>
-          <h3>Yogesh Janghel</h3>
-          <p>The mastermind and proud owner behind <strong>Janghel.App</strong> — leading the vision forward.</p>
-        </article>
-
-        <article class="card">
-          <div class="avatar-ring cyan">
-            <img id="avatarSagar" alt="Sagar Janghel" />
-          </div>
-          <span class="role-badge" style="background: rgba(6,182,212,0.16); color: #67e8f9;">🌊 Co-Leader</span>
-          <h3>Sagar Janghel</h3>
-          <p>Creative force and core pillar of <strong>Janghel.App</strong> — bringing energy and bold ideas to life.</p>
-        </article>
-
-        <article class="card">
-          <div class="avatar-ring">
-            <img id="avatarSatish" alt="Satish Janghel" />
-          </div>
-          <span class="role-badge" style="background: rgba(236,72,153,0.16); color: #f9a8d4;">🔥 Powerhouse</span>
-          <h3>Satish Janghel</h3>
-          <p>Always standing strong with <strong>Yogesh Janghel</strong> and <strong>Sagar Janghel</strong> in every mission.</p>
-        </article>
+      <div class="eyebrow">Official Digital Studio • Code: JGL7492</div>
+      <h1>Elevate Your Vision with <span>YJ Dhamal</span></h1>
+      <p>We craft modern digital experiences, clean web interfaces, and memorable brand identities designed for speed, clarity, and impact.</p>
+      <div class="hero-actions">
+        <a href="#services" class="btn btn-primary">Explore Services</a>
+        <a href="#contact" class="btn btn-outline">Start a Project</a>
       </div>
     </section>
 
-    <section id="wall" class="wall-box">
-      <h2 class="section-title" style="margin-bottom: 8px;"><span class="grad-text">Janghel.App</span> Shoutout Wall</h2>
-      <p style="color: var(--muted);">Click below to add more shoutouts for <strong>Yogesh Janghel</strong>, <strong>Sagar Janghel</strong>, and <strong>Satish Janghel</strong>!</p>
-      <div style="margin-top: 18px;">
-        <button class="btn btn-primary" onclick="spawnCrew(9)">🔥 Add More Names</button>
+    <div class="metrics">
+      <div class="metric-card">
+        <div class="metric-val">100%</div>
+        <div class="metric-label">Responsive &amp; Fast</div>
       </div>
-      <div class="badge-pool" id="badgePool"></div>
+      <div class="metric-card">
+        <div class="metric-val">YJ</div>
+        <div class="metric-label">Dhamal Signature Craft</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">24/7</div>
+        <div class="metric-label">Always Online</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">JGL7492</div>
+        <div class="metric-label">Verified Search ID</div>
+      </div>
+    </div>
+
+    <section id="services">
+      <div class="section-head">
+        <div class="section-kicker">What We Do</div>
+        <h2>Professional Digital Solutions</h2>
+        <p>Focused on clean architecture, modern aesthetics, and seamless user experiences across every device.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-icon">⚡</div>
+          <h3>Web Design &amp; Development</h3>
+          <p>Lightweight, responsive, and high-converting websites built with modern web standards and crisp typography.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">🎨</div>
+          <h3>Brand Identity</h3>
+          <p>Cohesive visual systems, circular app emblems, and memorable digital branding tailored for <strong>YJ Dhamal</strong>.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">🚀</div>
+          <h3>Performance &amp; SEO</h3>
+          <p>Structured metadata, fast load times, and clean semantic markup engineered for search visibility.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="split">
+        <div class="panel">
+          <div class="section-kicker">About Us</div>
+          <h3>Built by YJ Dhamal</h3>
+          <p><strong>YJ Dhamal</strong> is a creative digital initiative dedicated to building clean, reliable, and impactful online experiences.</p>
+          <p>Every detail — from layout spacing to color contrast — is crafted with precision so visitors get an effortless experience.</p>
+          <ul class="check-list">
+            <li>Clean, distraction-free modern UI</li>
+            <li>Mobile-first responsive layout</li>
+            <li>SEO-ready structure with Search ID JGL7492</li>
+          </ul>
+        </div>
+
+        <div class="panel" id="contact">
+          <div class="section-kicker">Connect</div>
+          <h3>Send a Message</h3>
+          <p>Have an idea or inquiry for <strong>YJ Dhamal</strong>? Drop a quick note below.</p>
+          <form onsubmit="handleContact(event)">
+            <input type="text" placeholder="Your Name" required />
+            <input type="email" placeholder="Your Email" required />
+            <textarea rows="3" placeholder="Tell us about your project..." required></textarea>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <div class="form-status" id="formStatus">✓ Thanks! Your message for YJ Dhamal has been recorded.</div>
+          </form>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer>
-    © 2026 <strong>Janghel.App</strong> • Code: <strong>JGL7492</strong> • Yogesh Janghel • Sagar Janghel • Satish Janghel
+    <div class="container footer-inner">
+      <div>© 2026 <strong>YJ Dhamal</strong>. All rights reserved.</div>
+      <div>Janghel.App • Search ID: <strong>JGL7492</strong></div>
+    </div>
   </footer>
 
   <script>
-    // Helper to generate crisp circular App Icon / Avatar SVG Data URLs
-    function makeCircleSvg(label, c1, c2, sub) {
+    function makeCircularEmblem() {
       const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+        <svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
           <defs>
-            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="${c1}"/>
-              <stop offset="100%" stop-color="${c2}"/>
+            <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#161926"/>
+              <stop offset="100%" stop-color="#07080d"/>
+            </linearGradient>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#6366f1"/>
             </linearGradient>
           </defs>
-          <rect width="300" height="300" rx="150" fill="#0b0b16"/>
-          <circle cx="150" cy="150" r="136" fill="url(#g)" opacity="0.18"/>
-          <circle cx="150" cy="150" r="122" fill="none" stroke="url(#g)" stroke-width="5"/>
-          <text x="150" y="160" text-anchor="middle" fill="#ffffff" font-family="Outfit, Arial, sans-serif" font-weight="900" font-size="88">${label}</text>
-          <text x="150" y="212" text-anchor="middle" fill="#fde68a" font-family="Outfit, Arial, sans-serif" font-weight="700" font-size="22" letter-spacing="2">${sub}</text>
+          <rect width="320" height="320" rx="160" fill="url(#bgGrad)"/>
+          <circle cx="160" cy="160" r="134" fill="none" stroke="url(#ringGrad)" stroke-width="4" opacity="0.85"/>
+          <text x="160" y="168" text-anchor="middle" fill="#f8fafc" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="92" letter-spacing="-3">YJ</text>
+          <text x="160" y="218" text-anchor="middle" fill="#f59e0b" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="700" font-size="22" letter-spacing="5">DHAMAL</text>
         </svg>`;
       return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
     }
 
-    const appLogoUrl = makeCircleSvg('J.', '#f59e0b', '#ec4899', 'JANGHEL.APP');
-    document.getElementById('navLogo').src = appLogoUrl;
-    document.getElementById('heroAppImg').src = appLogoUrl;
-    document.getElementById('avatarYogesh').src = makeCircleSvg('YJ', '#f59e0b', '#ec4899', 'OWNER');
-    document.getElementById('avatarSagar').src = makeCircleSvg('SJ', '#06b6d4', '#3b82f6', 'SAGAR');
-    document.getElementById('avatarSatish').src = makeCircleSvg('SJ', '#ec4899', '#f97316', 'SATISH');
+    const emblemUrl = makeCircularEmblem();
+    document.getElementById('navAvatar').src = emblemUrl;
+    document.getElementById('heroAvatar').src = emblemUrl;
 
-    // Animated starfield
-    const canvas = document.getElementById('stars');
-    const ctx = canvas.getContext('2d');
-    let stars = [];
-
-    function resize() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      stars = Array.from({ length: 90 }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: Math.random() * 1.6 + 0.4,
-        v: Math.random() * 0.35 + 0.1
-      }));
+    function handleContact(e) {
+      e.preventDefault();
+      document.getElementById('formStatus').style.display = 'block';
+      e.target.reset();
     }
-
-    function animate() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
-      for (const s of stars) {
-        s.y -= s.v;
-        if (s.y < 0) {
-          s.y = canvas.height;
-          s.x = Math.random() * canvas.width;
-        }
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      requestAnimationFrame(animate);
-    }
-
-    window.addEventListener('resize', resize);
-    resize();
-    animate();
-
-    // Crew Shoutout Wall
-    const pool = document.getElementById('badgePool');
-    const crew = [
-      { text: '👑 Yogesh Janghel (Owner)', cls: 'yogesh' },
-      { text: '🌊 Sagar Janghel', cls: 'sagar' },
-      { text: '🔥 Satish Janghel', cls: '' }
-    ];
-
-    function spawnCrew(n) {
-      for (let i = 0; i < n; i++) {
-        const item = crew[i % crew.length];
-        const span = document.createElement('span');
-        span.className = 'j-badge ' + item.cls;
-        span.textContent = item.text;
-        pool.appendChild(span);
-      }
-      pool.scrollTop = pool.scrollHeight;
-    }
-
-    spawnCrew(18);
   </script>
 </body>
 </html>
